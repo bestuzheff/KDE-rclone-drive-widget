@@ -20,7 +20,6 @@ Item {
     signal toggleTimerRequested()
     signal refreshRequested()
     signal openFolderRequested()
-    signal openAppRequested()
     signal logsRequested()
 
     readonly property real outerMargin: Kirigami.Units.largeSpacing
@@ -337,14 +336,6 @@ Item {
                 tooltipText: "Открыть локальную папку"
                 enabled: !page.actionRunning
                 onClicked: page.openFolderRequested()
-            }
-
-            IconButton {
-                visible: !page.collapsed && !!page.model.hasRcloneView
-                icon.name: "folder-cloud"
-                tooltipText: "Открыть RcloneView"
-                enabled: !page.actionRunning
-                onClicked: page.openAppRequested()
             }
 
             IconButton {

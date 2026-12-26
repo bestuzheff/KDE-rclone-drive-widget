@@ -250,7 +250,6 @@ function defaultModel() {
         timerTooltip: "",
         timerIcon: "media-playback-pause",
         hasFolder: false,
-        hasRcloneView: false,
         hasLogs: false,
         locationLine: "",
         remote: "",
@@ -524,7 +523,6 @@ function derive(raw, hasData, helperError, nowMs) {
     model.folder = folder;
     model.locationLine = [remote, folderDisplay].filter(function(part) { return part.length > 0; }).join(" · ");
     model.hasFolder = !!folder && features.folderExists !== false;
-    model.hasRcloneView = !!features.rcloneView;
     model.hasLogs = !!features.logs;
 
     applyQuota(model, source, now);

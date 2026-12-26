@@ -170,9 +170,6 @@ PlasmoidItem {
         case "open-folder":
             openFolderSource.connectedSources = [command];
             break;
-        case "open-app":
-            openAppSource.connectedSources = [command];
-            break;
         case "logs":
             logsSource.connectedSources = [command];
             break;
@@ -309,7 +306,6 @@ PlasmoidItem {
         onToggleTimerRequested: root.runAction(root.model.paused ? "resume" : "pause")
         onRefreshRequested: root.runAction("refresh")
         onOpenFolderRequested: root.runAction("open-folder")
-        onOpenAppRequested: root.runAction("open-app")
         onLogsRequested: root.runAction("logs")
     }
 
@@ -383,16 +379,6 @@ PlasmoidItem {
         onNewData: function(sourceName, data) {
             openFolderSource.connectedSources = [];
             root.consumeActionResult("open-folder", data);
-        }
-    }
-
-    P5Support.DataSource {
-        id: openAppSource
-        engine: "executable"
-        connectedSources: []
-        onNewData: function(sourceName, data) {
-            openAppSource.connectedSources = [];
-            root.consumeActionResult("open-app", data);
         }
     }
 

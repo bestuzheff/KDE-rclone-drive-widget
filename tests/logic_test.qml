@@ -21,7 +21,7 @@ Item {
             last: {status: "success", summary: "Bisync successful", error: "", startedAt: now - 60000, finishedAt: now - 55800, durationMs: 4200, stats: {bytesDone: 0, bytesTotal: 0, checksTotal: 888, transferredAny: false, progressPercent: 100}},
             current: null,
             quota: {available: true, refreshing: false, error: "", total: 107374182400, used: 47993695066, trashed: 44620478338, other: 32240746917, free: 27139740417, updatedAt: now - 120000, checkedAt: now - 120000, canRefresh: true, remote: "gdrive"},
-            features: {folderExists: true, rcloneView: true, logs: true, quota: true},
+            features: {folderExists: true, logs: true, quota: true},
             problem: ""
         };
     }

@@ -72,7 +72,6 @@ ACTION_NAMES = (
     "resume",
     "refresh",
     "open-folder",
-    "open-app",
     "logs",
 )
 
@@ -982,41 +981,10 @@ def load_quota(
     return result
 
 
-def find_desktop_file(name: str) -> Path | None:
-    data_home = Path(
-        os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share")
-    ).expanduser()
-    dirs = [
-        data_home / "applications",
-        Path("/usr/local/share/applications"),
-        Path("/usr/share/applications"),
-    ]
-    for directory in dirs:
-        candidate = directory / f"{name}.desktop"
-        if candidate.is_file():
-            return candidate
-    return None
-
-
-def rcloneview_launch_command() -> list[str] | None:
-    desktop = find_desktop_file("rclone_view")
-    if desktop is None:
-        return None
-    gtk_launch = shutil.which("gtk-launch")
-    if gtk_launch:
-        return [gtk_launch, desktop.stem]
-    for client in ("kioclient6", "kioclient"):
-        path = shutil.which(client)
-        if path:
-            return [path, "exec", str(desktop)]
-    return None
-
-
 def detect_features(remote: str, folder: str) -> dict[str, Any]:
     return {
         "folderExists": bool(folder and os.path.isdir(folder)),
         "rclone": bool(shutil.which("rclone")),
-        "rcloneView": bool(rcloneview_launch_command()),
         "logs": bool(shutil.which("konsole")),
         "xdgOpen": bool(shutil.which("xdg-open")),
         "quota": bool(remote and shutil.which("rclone")),
@@ -1176,15 +1144,6 @@ def cmd_action(args: argparse.Namespace) -> dict[str, Any]:
         ok, detail = spawn_detached([opener, folder])
         if not ok:
             return action_error(f"Не удалось открыть папку: {detail}")
-        return action_ok()
-
-    if name == "open-app":
-        cmd = rcloneview_launch_command()
-        if not cmd:
-            return action_error("RcloneView (rclone_view.desktop) не найден")
-        ok, detail = spawn_detached(cmd)
-        if not ok:
-            return action_error(f"Не удалось запустить RcloneView: {detail}")
         return action_ok()
 
     if name == "logs":

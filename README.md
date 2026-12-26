@@ -27,13 +27,12 @@ A KDE Plasma 6 widget that monitors `rclone bisync` with Google Drive running as
 
 ### Что умеет
 
-- **Сворачиваться и разворачиваться** — стрелка в шапке скрывает или показывает квоту, подробности и кнопки папки, RcloneView и журнала. Состояние запоминается.
+- **Сворачиваться и разворачиваться** — стрелка в шапке скрывает или показывает квоту, подробности и кнопки папки и журнала. Состояние запоминается.
 - На рабочем столе высота виджета автоматически подстраивается под свёрнутое или развёрнутое содержимое; ширина остаётся той, которую вы выбрали.
 - **Синхронизировать** / **Повторить** — запускает службу синхронизации сейчас.
 - **Пауза / Возобновить** — останавливает и снова запускает systemd-таймер автоматической синхронизации.
 - **Обновить квоту** — принудительно обновляет данные о хранилище (обычно квота обновляется в фоне каждые 5 минут).
 - **Открыть локальную папку** — через `xdg-open`.
-- **Открыть RcloneView** — если найден `rclone_view.desktop`.
 - **Открыть журнал** — запускает Konsole с `journalctl --user -u <служба> -f`.
 
 ### Требования
@@ -44,9 +43,9 @@ A KDE Plasma 6 widget that monitors `rclone bisync` with Google Drive running as
 - пользовательские юниты systemd, по умолчанию:
   - `rclone-bisync.service` — `rclone bisync <локальная папка> <remote>: ...`;
   - `rclone-bisync.timer` — запускает службу по расписанию;
-- необязательно: `xdg-open` для кнопки папки, `konsole` для кнопки журнала, `gtk-launch` или `kioclient` + `rclone_view.desktop` для кнопки RcloneView.
+- необязательно: `xdg-open` для кнопки папки, `konsole` для кнопки журнала.
 
-Виджет рассчитан именно на синхронизацию через systemd-службу (`rclone bisync`), а не на задания внутри RcloneView. Remote и локальная папка автоматически определяются из `ExecStart` службы.
+Виджет рассчитан на синхронизацию через systemd-службу (`rclone bisync`). Remote и локальная папка автоматически определяются из `ExecStart` службы.
 
 ### Установка
 
@@ -162,13 +161,12 @@ A KDE Plasma 6 panel and desktop widget that monitors `rclone bisync` with Googl
 
 ### Features
 
-- **Collapse / expand** — the chevron in the header hides or reveals the quota card, last-run details and the folder, RcloneView and journal buttons. The state is remembered.
+- **Collapse / expand** — the chevron in the header hides or reveals the quota card, last-run details and the folder and journal buttons. The state is remembered.
 - On the desktop, the widget height automatically follows the collapsed or expanded content; the width you chose is preserved.
 - **Sync now** / **Retry** — starts the sync service immediately.
 - **Pause / Resume** — stops and restarts the systemd timer that schedules automatic syncs.
 - **Refresh quota** — forces a storage quota update (normally refreshed in the background every 5 minutes).
 - **Open local folder** — via `xdg-open`.
-- **Open RcloneView** — if `rclone_view.desktop` is installed.
 - **Open journal** — opens Konsole with `journalctl --user -u <service> -f`.
 
 ### Requirements
@@ -179,9 +177,9 @@ A KDE Plasma 6 panel and desktop widget that monitors `rclone bisync` with Googl
 - systemd user units, by default:
   - `rclone-bisync.service` — `rclone bisync <local folder> <remote>: ...`;
   - `rclone-bisync.timer` — schedules the service;
-- optional: `xdg-open` for the folder button, `konsole` for the journal button, `gtk-launch` or `kioclient` + `rclone_view.desktop` for the RcloneView button.
+- optional: `xdg-open` for the folder button, `konsole` for the journal button.
 
-The widget is designed for syncs driven by a systemd user service (`rclone bisync`), not for jobs configured inside RcloneView. The remote and local folder are detected automatically from the service's `ExecStart` line.
+The widget is designed for syncs driven by a systemd user service (`rclone bisync`). The remote and local folder are detected automatically from the service's `ExecStart` line.
 
 ### Installation
 
