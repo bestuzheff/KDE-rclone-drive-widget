@@ -1,0 +1,20 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "bestuzheff"
+      }
+    ],
+    "Category": "System Information",
+    "Description": "Monitors rclone bisync with Google Drive: progress, last run, schedule and storage quota",
+    "Description[ru]": "Мониторинг rclone bisync с Google Drive: прогресс, последний запуск, расписание и квота хранилища",
+    "Icon": "folder-cloud",
+    "Id": "org.bestuzheff.rclonedrive",
+    "License": "MIT",
+    "Name": "Rclone Google Drive",
+    "Name[ru]": "Rclone Google Drive",
+    "Version": "1.1.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

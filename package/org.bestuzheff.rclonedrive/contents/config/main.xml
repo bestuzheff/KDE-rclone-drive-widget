@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+
+  <group name="General">
+    <entry name="serviceUnit" type="String">
+      <label>systemd user service that runs rclone bisync</label>
+      <default>rclone-bisync.service</default>
+    </entry>
+    <entry name="timerUnit" type="String">
+      <label>systemd user timer that schedules rclone bisync</label>
+      <default>rclone-bisync.timer</default>
+    </entry>
+    <entry name="remote" type="String">
+      <label>rclone remote name; empty means auto-detect from the service</label>
+      <default></default>
+    </entry>
+    <entry name="localFolder" type="String">
+      <label>Local sync folder; empty means auto-detect from the service</label>
+      <default></default>
+    </entry>
+    <entry name="pollSeconds" type="Int">
+      <label>Status refresh interval in seconds</label>
+      <default>2</default>
+    </entry>
+    <entry name="collapsed" type="Bool">
+      <label>Show the widget collapsed (quota and extra buttons are hidden until expanded)</label>
+      <default>true</default>
+    </entry>
+  </group>
+</kcfg>
